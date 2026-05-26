@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>I'm Sorry</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  font-family:Arial;
+  overflow:hidden;
+  background:#050510;
+  color:white;
+}
+
+/* ===== ANIME NIGHT SKY ===== */
+.bg{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background: radial-gradient(circle at top, #1a1a3a, #050510);
+  z-index:-3;
+}
+
+.stars{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:transparent;
+  overflow:hidden;
+  z-index:-2;
+}
+
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  opacity:0.8;
+  animation:twinkle 2s infinite;
+}
+
+@keyframes twinkle{
+  0%,100%{opacity:0.2;}
+  50%{opacity:1;}
+}
+
+/* ===== PAGE SYSTEM ===== */
+.page{
+  position:absolute;
+  width:100%;
+  height:100%;
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:20px;
+  text-align:center;
+}
+
+.page.active{
+  display:flex;
+}
+
+/* ===== BUTTON ===== */
+.btn{
+  margin-top:20px;
+  padding:12px 20px;
+  background:#ff4d6d;
+  border:none;
+  border-radius:20px;
+  color:white;
+  font-size:14px;
+}
+
+/* ===== PAGE 1 CARDS ===== */
+.card-container{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.card{
+  width:90px;
+  height:120px;
+  perspective:800px;
+}
+
+.card-inner{
+  width:100%;
+  height:100%;
+  position:relative;
+  transition:0.8s;
+  transform-style:preserve-3d;
+}
+
+.card.flipped .card-inner{
+  transform:rotateY(180deg);
+}
+
+.card-front, .card-back{
+  position:absolute;
+  width:100%;
+  height:100%;
+  border-radius:10px;
+  overflow:hidden;
+  backface-visibility:hidden;
+}
+
+.card-front img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.card-back{
+  background:#111;
+  transform:rotateY(180deg);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:10px;
+  padding:5px;
+}
+
+/* ===== PAGE 2 ===== */
+.frame{
+  width:80px;
+  height:80px;
+  margin:5px;
+  border-radius:8px;
+  overflow:hidden;
+  border:2px solid white;
+  display:inline-block;
+}
+
+.frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+/* petals */
+.petal{
+  position:fixed;
+  width:6px;
+  height:6px;
+  background:pink;
+  border-radius:50%;
+  animation:fall linear infinite;
+  z-index:0;
+}
+
+@keyframes fall{
+  0%{transform:translateY(-10vh);}
+  100%{transform:translateY(110vh);}
+}
+
+/* ===== PAGE 3 WATER ===== */
+.water{
+  position:absolute;
+  width:100%;
+  height:100%;
+  background:linear-gradient(#02021a,#000814);
+  overflow:hidden;
+}
+
+.wave{
+  position:absolute;
+  bottom:0;
+  width:200%;
+  height:120px;
+  background:rgba(0,150,255,0.2);
+  border-radius:50%;
+  animation:wave 6s linear infinite;
+}
+
+@keyframes wave{
+  0%{transform:translateX(0);}
+  100%{transform:translateX(-50%);}
+}
+
+/* ===== PAGE 4 WALL ===== */
+.wall{
+  background:#0b0b18;
+}
+
+.wall img{
+  width:70px;
+  height:70px;
+  object-fit:cover;
+  border-radius:8px;
+  margin:5px;
+  border:1px solid white;
+}
+
+/* ===== PAGE 5 ===== */
+.dream{
+  background:radial-gradient(circle,#1a1a2e,#050510);
+}
+
+.spark{
+  position:absolute;
+  width:3px;
+  height:3px;
+  background:white;
+  border-radius:50%;
+  animation:blink 2s infinite;
+}
+
+@keyframes blink{
+  0%,100%{opacity:0;}
+  50%{opacity:1;}
+}
+
+/* text */
+h2{
+  font-size:18px;
+  margin-bottom:10px;
+}
+p{
+  font-size:13px;
+  opacity:0.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="stars" id="stars"></div>
+
+<audio autoplay loop>
+<source src="https://files.catbox.moe/ol3k2r.mp3">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<h2>I’m Sorry</h2>
+
+<div class="card-container">
+
+<div class="card" onclick="flip(this)">
+<div class="card-inner">
+<div class="card-front"><img src="https://i.ibb.co/YFc2n7My/IMG-4068.jpg"></div>
+<div class="card-back">Sorry...</div>
+</div>
+</div>
+
+<div class="card" onclick="flip(this)">
+<div class="card-inner">
+<div class="card-front"><img src="https://i.ibb.co/FkxyCdzC/IMG-4066.jpg"></div>
+<div class="card-back">I miss you</div>
+</div>
+</div>
+
+<div class="card" onclick="flip(this)">
+<div class="card-inner">
+<div class="card-front"><img src="https://i.ibb.co/twK4kK6z/IMG-4085.jpg"></div>
+<div class="card-back">Please forgive me</div>
+</div>
+</div>
+
+</div>
+
+<button class="btn" id="b1" style="display:none" onclick="next(2)">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<h2>Memories</h2>
+
+<div>
+<div class="frame"><img src="https://i.ibb.co/pvKVrdCM/IMG-4083.jpg"></div>
+<div class="frame"><img src="https://i.ibb.co/KcWhLPQy/IMG-4087.jpg"></div>
+<div class="frame"><img src="https://i.ibb.co/rRpBV74r/IMG-4088.jpg"></div>
+</div>
+
+<button class="btn" id="b2" style="display:none" onclick="next(3)">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+<div class="water">
+<div class="wave"></div>
+<h2 style="margin-top:120px;">I’m Truly Sorry</h2>
+<p>Like waves, my apology keeps coming</p>
+</div>
+<button class="btn" onclick="next(4)">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page wall" id="p4">
+
+<h2>Still Sorry</h2>
+
+<div>
+<img src="https://i.ibb.co/Q3Y6xmCs/IMG-4090.jpg">
+<img src="https://i.ibb.co/FLMtzjyP/IMG-2259.jpg">
+<img src="https://i.ibb.co/7JRZpk7C/IMG-9087.png">
+<img src="https://i.ibb.co/V0bztm8y/IMG-7872.jpg">
+</div>
+
+<button class="btn" id="b4" style="display:none" onclick="next(5)">Next</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page dream" id="p5">
+<h2>Even in dreams… I’m with you</h2>
+<p>I’m sorry ❤️</p>
+</div>
+
+<script>
+
+/* PAGE SWITCH */
+function next(n){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('p'+n).classList.add('active');
+
+  if(n===2) petals();
+  if(n===5) spark();
+}
+
+/* CARD FLIP */
+function flip(el){
+  el.classList.toggle('flipped');
+  document.getElementById('b1').style.display='block';
+}
+
+/* PETALS */
+function petals(){
+  for(let i=0;i<20;i++){
+    let p=document.createElement('div');
+    p.className='petal';
+    p.style.left=Math.random()*100+'vw';
+    p.style.animationDuration=(3+Math.random()*4)+'s';
+    document.body.appendChild(p);
+  }
+}
+
+/* STARS */
+for(let i=0;i<60;i++){
+  let s=document.createElement('div');
+  s.className='star';
+  s.style.left=Math.random()*100+'vw';
+  s.style.top=Math.random()*100+'vh';
+  document.getElementById('stars').appendChild(s);
+}
+
+/* SPARKLES */
+function spark(){
+  for(let i=0;i<40;i++){
+    let s=document.createElement('div');
+    s.className='spark';
+    s.style.left=Math.random()*100+'vw';
+    s.style.top=Math.random()*100+'vh';
+    document.body.appendChild(s);
+  }
+}
+
+/* BUTTON TIMERS */
+setTimeout(()=>document.getElementById('b2').style.display='block',10000);
+setTimeout(()=>document.getElementById('b4').style.display='block',10000);
+
+</script>
+
+</body>
+</html>
